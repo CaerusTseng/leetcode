@@ -35,3 +35,11 @@ build/
 ### Mac OS / Windows ###
 .DS_Store
 Thumbs.db
+
+### Python ###
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
