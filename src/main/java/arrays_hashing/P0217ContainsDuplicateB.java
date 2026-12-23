@@ -1,4 +1,4 @@
-package main.java.arrays_hashing;
+package arrays_hashing;
 
 import java.util.Arrays;
 
