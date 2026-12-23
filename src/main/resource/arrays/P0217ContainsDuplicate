@@ -1,0 +1,51 @@
+217. Contains Duplicate（Easy）
+    核心概念： HashSet 去重與存在性判斷。
+    練習重點： 比 Two Sum 更單純，適合用來熟悉 Java 的 HashSet.add() 回傳布林值的寫法，
+             以及 Python 的 len(nums) != len(set(nums)) 一行解。
+
+## A
+時間與空間複雜度都是 O(n)。
+/**
+ * LeetCode 217. Contains Duplicate
+ * Category: Arrays & Hashing
+ * Time: O(n), Space: O(n)
+ */
+ 
+1: 建立一個 HashSet 用來記錄已經看過的數字
+    2: 遍歷 nums 陣列中的每一個數字 num
+        3: 嘗試將 num 加入 Set；如果已經存在，直接回傳 true
+           (提示：Java 的 Set.add(x) 如果元素已存在會回傳 false)
+    4: 如果整個陣列都走完還沒遇到重複，回傳 false
+
+
+
+## B
+如果要求 O(1) 額外空間（先排序）要怎麼改寫？
+    如果要求不能使用額外空間（不開 HashSet），最標準的做法是 先排序（Sorting），再檢查相鄰元素是否相等。
+    一旦陣列排好序，相同的數字一定會緊貼在一起。
+/**
+ * LeetCode 217. Contains Duplicate
+ * Approach: Sorting (In-place)
+ * Time: O(n log n), Space: O(1) (ignoring recursion stack of Dual-Pivot Quicksort)
+ */
+
+1. 原地排序陣列
+2. 比較相鄰元素（注意 i 停在 nums.length - 1，避免 IndexOutOfBounds）
+
+
+## 時間與空間複雜度分析
+    時間複雜度： 從原本的 O(n) 變成 O(n \log n)。排序 Arrays.sort(nums) 需要 O(n \log n)。
+    後面的 for 迴圈線性掃描需要 O(n)。
+    總體由耗時較大的排序主導，因此為 O(n \log n)。
+    
+    空間複雜度： O(1)（或嚴謹一點說是 O(\log n)，
+    因為 Java 對基本型別 int[] 使用的 Dual-Pivot Quicksort 會有遞迴呼叫堆疊的開銷）。
+    
+    「這樣改寫有什麼副作用？」
+    Arrays.sort(nums) 會直接修改傳入的原陣列（mutate input）。
+    如果呼叫端在後面還需要原本未排序的順序，這招就不行，或者必須先複製陣列（但那樣空間又變回 O(n)）。
+
+    「實務上怎麼選？」
+    這就是典型的 Time-Space Trade-off（時間換空間 vs. 空間換時間）：
+    記憶體充足且追求效能時用 HashSet；
+    記憶體極度受限且允許修改原陣列時用 Sorting。
